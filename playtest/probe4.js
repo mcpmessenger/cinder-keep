@@ -1,0 +1,33 @@
+const fs = require('fs');
+const { JSDOM, VirtualConsole } = require('jsdom');
+const game = fs.readFileSync('/home/hatch/workspace/cinder-keep/Cinder_Keep.html', 'utf8');
+const stub = fs.readFileSync('/home/hatch/workspace/cinder-keep/playtest/probe.js', 'utf8');
+const STUB = stub.split('const STUB = `')[1].split('`;')[0];
+let h = game.replace('<script>\n(()=>{', STUB + '\n<script>\n(()=>{');
+h = h.replace("(()=>{'use strict';", "'use strict';");
+h = h.replace('})();\n</script>', '\n</script>');
+const vc = new VirtualConsole();
+vc.on('jsdomError', e => console.log('JSDOMERR:', e.message.split('\n')[0]));
+const dom = new JSDOM(h, { url: 'https://localhost/', runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole: vc });
+const { window } = dom;
+window.addEventListener('error', e => console.log('WINERR:', e.message));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+(async () => {
+  await sleep(800);
+  const cards = window.document.querySelectorAll('#partyCards .pc');
+  console.log('party cards:', cards.length);
+  cards[3].click(); // Mira
+  await sleep(150);
+  const sheet = window.document.querySelector('#heroSheet');
+  console.log('sheet open:', !sheet.hidden);
+  console.log('name:', window.document.querySelector('#hsName').textContent, '| class:', window.document.querySelector('#hsClass').textContent);
+  const img = window.document.querySelector('#hsImg');
+  console.log('portrait is data uri:', (img.getAttribute('src') || '').startsWith('data:image/webp;base64,'), '| len:', (img.getAttribute('src') || '').length);
+  console.log('stats:', window.document.querySelector('#hsStats').textContent.replace(/\s+/g, ' ').trim());
+  console.log('abilities:', window.document.querySelector('#hsAbilities').textContent.replace(/\s+/g, ' ').trim().slice(0, 120));
+  window.document.querySelector('#hsClose').click();
+  console.log('closed:', sheet.hidden);
+  cards[0].click();
+  console.log('brann sheet:', window.document.querySelector('#hsName').textContent, '| abilities has Heavy Blade:', window.document.querySelector('#hsAbilities').textContent.includes('Heavy Blade'));
+  process.exit(0);
+})().catch(e => { console.log('FAIL', e.message); process.exit(1); });
