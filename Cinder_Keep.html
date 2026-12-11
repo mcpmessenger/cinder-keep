@@ -413,7 +413,7 @@ h1,h2,h3,p{margin:0}
 
 <script>
 (()=>{'use strict';
-const VERSION='0.38.0';
+const VERSION='0.38.1';
 // CHANGELOG v0.37.0: Landscape pass. Seamless noise-based grass, dirt road with ruts and ragged edges, moat with depth shading, foam, reeds and lily pads, a continuous timber drawbridge, natural stepping stones, a damp glowing cave floor and stone arch, varied oaks, pines, dead trees and boulders, forest edge plus a treeline backdrop beyond the map, drifting cloud shadows and fireflies; dungeon floors get slow tint drift and new decals (moss, mushrooms, pottery, runes, candles, scorch, weeds, shackles). Art only, no gameplay changes.
 // CHANGELOG v0.36.0: Rebuilt Quest III as an outdoor keep siege with a drawbridge and spring-tunnel route; added non-walkable water, shallow crossings, grass/dirt/damp cave rendering, portcullis and cell bars, revealed captive cells with rescue rewards, and a 14-HP orc warlord.
 const $=s=>document.querySelector(s);
@@ -975,7 +975,7 @@ const THEMES={
   ob:['statue','statue','tomb','pillar'],bossOb:'brazier'},
  keep:{
   floor:['#3d3d45','#42424b','#38383f','#474751','#34343b'],mortar:'#101014',
-  brick:['#6a6a79','#757586','#60606f','#828292','#656574'],bmort:'#101016',
+  brick:['#565664','#5e5e6e','#4c4c58','#686878','#52525f'],bmort:'#0c0c10',
   cap:['#2e2e37','#34343f','#2a2a32'],lip:'#9a97a8',stone:['#a8a5b5','#7f7c8f','#55536a'],
   flame:['#fff0b8','#ffb23d','#ff6a1c'],glow:'255,150,60',
   rug:['#5e1f24','#7c2a30','#d9a441'],banner:['#7c2a30','#d6b648'],rub:'#66636f',damp:'rgba(90,110,130,',
@@ -1753,8 +1753,8 @@ function wallStatic(c,s,x,y){
  c.fillStyle='rgba(0,0,0,.45)'; c.fillRect(0,capH,s,s*.05);
  c.fillStyle=T.lip; c.globalAlpha=.6; c.fillRect(0,capH-1.5,s,2); c.globalAlpha=1;
  let g=c.createLinearGradient(0,capH,0,capH+s*.16); g.addColorStop(0,'rgba(0,0,0,.35)'); g.addColorStop(1,'rgba(0,0,0,0)'); c.fillStyle=g; c.fillRect(0,capH,s,s*.16);
- g=c.createLinearGradient(0,s*.72,0,s); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,.36)'); c.fillStyle=g; c.fillRect(0,s*.72,s,s*.28);
- c.fillStyle='rgba(0,0,0,.6)'; c.fillRect(0,s-2.5,s,2.5);
+ g=c.createLinearGradient(0,s*.72,0,s); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,.5)'); c.fillStyle=g; c.fillRect(0,s*.72,s,s*.28);
+ c.fillStyle='rgba(0,0,0,.85)'; c.fillRect(0,s-3.5,s,3.5);
  {const bk=kindAt(x,y+1);if(G.q.id==='keep'&&(bk==='water'||(bk==='crossing'&&G.crossings.get((y+1)*G.W+x)!=='bridge')))waterlineStatic(c,s)}
  const d=decorOf(x,y);
  if(d==='torch')torchStatic(c,s);
